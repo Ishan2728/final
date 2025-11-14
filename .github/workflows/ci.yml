@@ -1,0 +1,52 @@
+name: Calculator CI / Automated Testing
+
+on:
+  push:
+    branches: [ "main" ]
+  pull_request:
+    branches: [ "main" ]
+
+jobs:
+  run-tests:
+    runs-on: ubuntu-latest
+    
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v4
+      
+    - name: Set up Python
+      uses: actions/setup-python@v5
+      with:
+        python-version: '3.x'
+
+    - name: Install dependencies
+      run: pip install -r requirements.txt
+
+    - name: Run Pytest and Generate JUnit Report
+      # This command runs all tests and outputs results to 'test-results.xml'
+      run: pytest --junitxml=test-results.xml
+      
+    - name: Upload JUnit XML Report (Monitoring Data)
+      uses: actions/upload-artifact@v4
+      with:
+        name: pytest-junit-report
+        path: test-results.xml
+```
+
+**Action:** **Please confirm when you have saved `requirements.txt` and the `ci.yml` file.**
+
+---
+
+## ✅ Step 2: Commit and Trigger Automation
+
+The final step is to push these new configuration files to GitHub, which will automatically start the CI process.
+
+1.  In your VS Code terminal, commit the new files:
+    ```bash
+    git add .
+    git commit -m "Configure Pytest CI with JUnit XML reporting"
+    ```
+
+2.  **Push the changes:**
+    ```bash
+    git push
